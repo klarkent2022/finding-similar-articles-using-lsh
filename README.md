@@ -4,6 +4,10 @@ Near-duplicate detection for a collection of news articles, built from scratch i
 
 Given a file of articles, the script prints every pair of articles whose estimated Jaccard similarity is **0.9 or higher**.
 
+<p align="center">
+  <img src="docs/pipeline.svg" alt="Pipeline: shingling, MinHash, LSH banding, filtering" width="100%">
+</p>
+
 ---
 
 ## Table of contents
@@ -160,6 +164,10 @@ This is an S-shaped curve whose steepest point (the effective threshold) is roug
 ```
 t ≈ (1/b)^(1/r) = (1/6)^(1/20) ≈ 0.91
 ```
+
+<p align="center">
+  <img src="docs/s-curve.svg" alt="S-shaped curve of candidate probability for b = 6 and r = 20" width="100%">
+</p>
 
 So with `b = 6` and `r = 20`, the LSH step is tuned to let through pairs that are about 90% similar or more, which lines up with the final `0.9` filter:
 
